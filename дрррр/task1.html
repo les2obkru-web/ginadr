@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Задание 1</h1>
+    <p class="text" id="text">Летающая колесница, что сечет воздух лопастями.</p>
+
+    <form id="form" autocomplete="off">
+      <input type="text" id="answer" placeholder="Твой ответ…" required>
+      <button class="btn" type="submit">Проверить</button>
+    </form>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </main>
+
+  <script>
+    var N = 1;                 // номер задания
+    var ANSWERS = ["вертолет"];       // правильные ответы (регистр не важен)
+    var KEY = "bdayQuestDone";
+
+    var done = 0;
+    try { done = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+    // Задание ещё закрыто — возвращаем на экран с заданиями
+    if (N > done + 1) location.replace("quest.html");
+
+    function norm(s) { return s.trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " "); }
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = norm(document.getElementById("answer").value);
+      var ok = ANSWERS.some(function (a) { return norm(a) === value; });
+      if (ok) {
+        try { if (N > done) localStorage.setItem(KEY, N); } catch (err) {}
+        location.href = "quest.html";
+      } else {
+        document.getElementById("feedback").textContent = "Не совсем, попробуй ещё раз";
+        var f = document.getElementById("form");
+        f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+      }
+    });
+  </script>
+</body>
+</html>

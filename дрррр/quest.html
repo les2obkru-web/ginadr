@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задания</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="hub" id="hub"></div>
+  </main>
+
+  <script>
+    // Сколько заданий пройдено (0–4). Хранится в браузере.
+    var KEY = "bdayQuestDone";
+    var TOTAL = 4;
+    var done = 0;
+    try { done = Math.min(TOTAL, Number(localStorage.getItem(KEY)) || 0); } catch (e) {}
+
+    // Пиксельное сердце 11×10
+    var HEART = [
+      "..XXX.XXX..",
+      ".XXXXXXXXX.",
+      "XXXXXXXXXXX",
+      "XXXXXXXXXXX",
+      "XXXXXXXXXXX",
+      ".XXXXXXXXX.",
+      "..XXXXXXX..",
+      "...XXXXX...",
+      "....XXX....",
+      ".....X....."
+    ];
+    var COLORS = { fill: "#f7b2cf", shade: "#e87fb0", shine: "#ffe6f1", line: "#f48fb1" };
+
+    function on(r, c) { return HEART[r] && HEART[r][c] === "X"; }
+
+    function heart(full) {
+      var rects = "";
+      for (var r = 0; r < HEART.length; r++) {
+        for (var c = 0; c < 11; c++) {
+          if (!on(r, c)) continue;
+          var edge = !on(r - 1, c) || !on(r + 1, c) || !on(r, c - 1) || !on(r, c + 1);
+          var color = null;
+          if (full) {
+            color = COLORS.fill;
+            if (edge && (!on(r, c - 1) || !on(r + 1, c))) color = COLORS.shade;
+            if ((r === 2 || r === 3) && c === 8) color = COLORS.shine;
+            if (r === 2 && c === 9) color = COLORS.shine;
+          } else if (edge) {
+            color = COLORS.line;
+          }
+          if (color) rects += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="' + color + '"/>';
+        }
+      }
+      return '<svg viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true">' + rects + "</svg>";
+    }
+
+    // Сколько сердец закрашено в плашке задания n (1–4)
+    function filled(n) {
+      if (n <= done) return 4;      // пройдено — все сердца
+      if (n === done + 1) return 1; // открыто — одно сердце
+      return 0;                     // закрыто — пустые
+    }
+
+    var hub = document.getElementById("hub");
+    for (var n = 1; n <= TOTAL; n++) {
+      var open = n <= done + 1;
+      var el = document.createElement(open ? "a" : "div");
+      el.className = "bar" + (open ? "" : " locked");
+      if (open) el.href = "task" + n + ".html";
+      var html = "";
+      for (var i = 0; i < 4; i++) html += heart(i < filled(n));
+      el.innerHTML = html;
+      hub.appendChild(el);
+    }
+
+    // Все задания пройдены — показываем код
+    if (done >= TOTAL) {
+      var code = document.createElement("p");
+      code.className = "code";
+      code.textContent = "код 1488";
+      hub.appendChild(code);
+    }
+  </script>
+</body>
+</html>

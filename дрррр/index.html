@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>С днём рождения, Диана!</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: #5b2a9e;
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    main { width: 100%; max-width: 520px; }
+    img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(20, 0, 50, .45);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 11vw, 4rem);
+      line-height: 1.1;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffd34d;
+      color: #3a1a66;
+      text-decoration: none;
+      font-size: 1.8rem;
+      font-weight: 800;
+      padding: 20px 64px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(20, 0, 50, .4);
+      transition: transform .1s, background .2s;
+    }
+    .btn:hover { background: #ffe58a; }
+    .btn:active { transform: scale(.97); }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="cat.jpg" alt="">
+    <h1>С днём рождения, Диана!</h1>
+    <a class="btn" href="quest.html">Начать</a>
+  </main>
+</body>
+</html>
